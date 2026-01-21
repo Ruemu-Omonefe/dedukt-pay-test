@@ -1,0 +1,170 @@
+<div class="w-full min-h-screen flex items-center justify-center bg-light-bg">
+    <div class="w-150 bg-white rounded-3xl p-10 border border-[#F5F5F5]">
+        <div class="mx-auto text-center mb-10">
+            <img src="/images/logo.png" alt="" class="mx-auto w-34 mb-6">
+            <div>
+                <p class="text-grey-bold text-3xl font-semibold mb-3">{{currentPage === 'login'  ? 'Log in to your account' : 'Reset Password'}}</p>
+                <p class="text-grey-light font-medium">{{ currentPage === 'login' ?'Welcome back! Please enter your details.' : 'Kindly enter your login email to reset your password.'}}</p>
+            </div>
+        </div>
+        <!-- Login UI -->
+        @if(currentPage === 'login') {
+            <form [formGroup]="loginForm">
+                <div class="mb-5">
+                    <label for="email" class="block text-grey-bold font-medium">Email</label>
+                    <input type="email" id="email" class="w-full px-3.5 py-2.5 border border-border rounded-lg focus:outline-none" formControlName="email" placeholder="Enter email"/>
+                      @if (loginForm.get('email')?.getError('incorrect')) {
+                        <span class="text-error text-sm">Incorrect email, kindly check and try again</span>
+                    }
+                </div>
+                <!-- Password -->
+                <div class="mb-6">
+                    <label for="password" class="block text-grey-bold font-medium mb-2">Password</label>
+                    <div class="relative w-full">
+                        <input [type]="showPassword ? 'text' : 'password'" class="w-full px-3.5 py-2.5 border rounded-lg focus:outline-none" [class]="loginForm.get('password')?.getError('incorrect') ? 'border-error' : 'border-border'" placeholder="Enter password" formControlName="password"/>
+                        <!-- icon -->
+                        <button type="button" (click)="togglePassword()" class="absolute inset-y-0 right-3 flex items-center text-grey-medium" >
+                        @if (loginForm.get('password')?.getError('incorrect')) {
+                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7.33317 4.66669V7.33335M7.33317 10H7.33984M13.9998 7.33335C13.9998 11.0153 11.0151 14 7.33317 14C3.65127 14 0.666504 11.0153 0.666504 7.33335C0.666504 3.65146 3.65127 0.666687 7.33317 0.666687C11.0151 0.666687 13.9998 3.65146 13.9998 7.33335Z" stroke="#F04438" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+
+                        } @else {
+                            @if (showPassword) {
+                                <svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M0.861929 0.195262C1.12228 -0.0650874 1.54439 -0.0650874 1.80474 0.195262L11.3224 9.71289C11.3591 9.7424 11.3931 9.77618 11.4236 9.81409L13.8047 12.1953C14.0651 12.4556 14.0651 12.8777 13.8047 13.1381C13.5444 13.3984 13.1223 13.3984 12.8619 13.1381L10.8041 11.0802C9.73645 11.6912 8.57687 12 7.33333 12C4.34666 12 1.93813 10.2353 0.0878456 6.99748C-0.029295 6.79249 -0.029281 6.54084 0.0878825 6.33587C0.873152 4.96208 1.75798 3.85144 2.75142 3.02756L0.861929 1.13807C0.601579 0.877722 0.601579 0.455612 0.861929 0.195262ZM3.6991 3.97524C2.89711 4.61731 2.14147 5.50753 1.43995 6.66678C3.10523 9.42041 5.07521 10.6667 7.33333 10.6667C8.2169 10.6667 9.04258 10.4772 9.81874 10.0949L8.19594 8.47209C7.92853 8.60015 7.63341 8.6684 7.33127 8.66829C6.80076 8.66811 6.29206 8.45718 5.91707 8.08193C5.54208 7.70667 5.33152 7.19782 5.33171 6.66732C5.33181 6.36565 5.40006 6.07104 5.52791 5.80406L3.6991 3.97524ZM6.82373 7.09987C6.83531 7.1135 6.84748 7.12671 6.86021 7.13945C6.87306 7.15231 6.88638 7.16459 6.90013 7.17627L6.82373 7.09987ZM7.33097 2.6667C6.79924 2.66482 6.26992 2.73808 5.75869 2.88433C5.4047 2.98559 5.03564 2.78072 4.93438 2.42673C4.83311 2.07274 5.03799 1.70368 5.39198 1.60242C6.0236 1.42173 6.67757 1.33116 7.33451 1.33337C10.3206 1.33384 12.7288 3.09853 14.5788 6.33593C14.696 6.54092 14.6959 6.79258 14.5788 6.99756C14.0399 7.9403 13.4551 8.75835 12.8209 9.44454C12.571 9.71493 12.1492 9.73153 11.8788 9.48162C11.6084 9.2317 11.5918 8.80992 11.8418 8.53954C12.324 8.01775 12.7862 7.39473 13.2267 6.66664C11.5614 3.913 9.59146 2.66671 7.33333 2.66671L7.33097 2.6667Z" fill="#717680"/>
+                                </svg>
+                            } @else{
+                                <svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M7.33333 2C4.34666 2 1.93813 3.76467 0.0878456 7.00252C-0.029295 7.20751 -0.029281 7.45916 0.0878825 7.66413C1.93817 10.902 4.3467 12.6667 7.33333 12.6667C10.32 12.6667 12.7285 10.902 14.5788 7.66413C14.696 7.45914 14.6959 7.20749 14.5788 7.00252C12.7285 3.76467 10.32 2 7.33333 2ZM7.33333 11.3333C5.07521 11.3333 3.10523 10.087 1.43995 7.33333C3.10523 4.57969 5.07521 3.33333 7.33333 3.33333C9.59146 3.33333 11.5614 4.57969 13.2267 7.33333C11.5614 10.087 9.59146 11.3333 7.33333 11.3333ZM7.33333 5.33333C6.22876 5.33333 5.33333 6.22876 5.33333 7.33333C5.33333 8.4379 6.22876 9.33333 7.33333 9.33333C8.4379 9.33333 9.33333 8.4379 9.33333 7.33333C9.33333 6.22876 8.4379 5.33333 7.33333 5.33333Z" fill="#717680"/>
+                                </svg>
+                            }
+                        }
+                        </button>
+                    </div>
+                    @if (loginForm.get('password')?.getError('incorrect')) {
+                        <span class="text-error text-sm">Incorrect password, kindly check and try again</span>
+                    }
+                </div>
+                <!-- Checkbox -->
+                <div class="flex items-center justify-between font-medium mb-6">
+                    <div class="flex gap-2 items-center">
+                        <label class="flex items-center cursor-pointer relative">
+                            <input type="checkbox" class="peer hidden" formControlName="checkbox"/>
+                            <div class="w-4 h-4 border border-border rounded flex items-center justify-center peer-checked:bg-primary peer-checked:border-primary"></div>
+                            <svg class="absolute w-4 h-4 text-white opacity-0 peer-checked:opacity-100 pointer-events-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </label>
+                        <label for="rememberMe" class="text-grey-medium text-xs sm:text-base">Remember for 30 days</label>
+                    </div>
+                    <p class="text-primary-dark cursor-pointer text-xs sm:text-base" (click)="toggleForgotPassword()">Forgot password</p>
+                </div>
+                <!-- Button -->
+                <button type="submit" class="w-full bg-primary text-white py-3 px-6 rounded-lg hover:bg-primary-dark transition duration-200 cursor-pointer disabled:bg-disabled" (click)="onSubmit()" [disabled]="!toSubmit">Sign In</button>
+            </form>
+        }
+        <!-- Forgot password UI -->
+
+        <!-- Forgot Password UI -->
+        @if(currentPage === 'forgotPassword') {
+            <form [formGroup]="loginForm">
+                <div class="mb-5">
+                    <label for="email" class="block text-grey-bold font-medium">Email</label>
+                    <input type="email" formControlName="email" placeholder="Enter your email" class="w-full px-3.5 py-2.5 border border-border rounded-lg focus:outline-none"/>
+                    @if (timer > 0 || sentLink) {
+                        <p class="text-grey-light text-sm mb-2">A reset link has been sent to your mail, if you don’t get it. You can resend in</p>
+                        <p class="font-medium text-primary">0:{{ timer }}</p>
+                    }
+                </div>
+                <button type="button" class="w-full bg-primary text-white py-3 px-6 rounded-lg hover:bg-primary-dark transition mb-2 disabled:bg-disabled" (click)="onResetPassword()" [disabled]="loginForm.get('email')?.errors || timer > 0">  
+                    @if (sentLink) { Resend Link} 
+                    @else {Send Reset Link}
+                </button>
+
+            </form>
+        } 
+
+        <!-- Reset password UI -->
+        @if(currentPage === 'resetPassword') {
+            <form [formGroup]="resetForm">
+                <!-- Password -->
+                <div class="mb-5 ">
+                    <label class="block text-grey-bold mb-2">New Password</label>
+                    <div class="relative w-full">
+                        <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Enter new password" class="w-full px-3.5 py-2.5 border rounded-lg focus:outline-none" [class.border-error]="
+                            resetForm.get('password')?.touched && (resetForm.get('password')?.hasError('minlength') || resetForm.get('password')?.hasError('pattern'))"/>
+                        <button type="button" (click)="togglePassword()" class="absolute inset-y-0 right-3 flex items-center text-grey-medium" >
+                            <!-- Icon -->
+                            @if (resetForm.get('password')?.touched && (resetForm.get('password')?.hasError('minlength') || resetForm.get('password')?.hasError('pattern'))) {
+                                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.33317 4.66669V7.33335M7.33317 10H7.33984M13.9998 7.33335C13.9998 11.0153 11.0151 14 7.33317 14C3.65127 14 0.666504 11.0153 0.666504 7.33335C0.666504 3.65146 3.65127 0.666687 7.33317 0.666687C11.0151 0.666687 13.9998 3.65146 13.9998 7.33335Z" stroke="#F04438" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+
+                            } @else {
+                                @if (showPassword) {
+                                    <svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0.861929 0.195262C1.12228 -0.0650874 1.54439 -0.0650874 1.80474 0.195262L11.3224 9.71289C11.3591 9.7424 11.3931 9.77618 11.4236 9.81409L13.8047 12.1953C14.0651 12.4556 14.0651 12.8777 13.8047 13.1381C13.5444 13.3984 13.1223 13.3984 12.8619 13.1381L10.8041 11.0802C9.73645 11.6912 8.57687 12 7.33333 12C4.34666 12 1.93813 10.2353 0.0878456 6.99748C-0.029295 6.79249 -0.029281 6.54084 0.0878825 6.33587C0.873152 4.96208 1.75798 3.85144 2.75142 3.02756L0.861929 1.13807C0.601579 0.877722 0.601579 0.455612 0.861929 0.195262ZM3.6991 3.97524C2.89711 4.61731 2.14147 5.50753 1.43995 6.66678C3.10523 9.42041 5.07521 10.6667 7.33333 10.6667C8.2169 10.6667 9.04258 10.4772 9.81874 10.0949L8.19594 8.47209C7.92853 8.60015 7.63341 8.6684 7.33127 8.66829C6.80076 8.66811 6.29206 8.45718 5.91707 8.08193C5.54208 7.70667 5.33152 7.19782 5.33171 6.66732C5.33181 6.36565 5.40006 6.07104 5.52791 5.80406L3.6991 3.97524ZM6.82373 7.09987C6.83531 7.1135 6.84748 7.12671 6.86021 7.13945C6.87306 7.15231 6.88638 7.16459 6.90013 7.17627L6.82373 7.09987ZM7.33097 2.6667C6.79924 2.66482 6.26992 2.73808 5.75869 2.88433C5.4047 2.98559 5.03564 2.78072 4.93438 2.42673C4.83311 2.07274 5.03799 1.70368 5.39198 1.60242C6.0236 1.42173 6.67757 1.33116 7.33451 1.33337C10.3206 1.33384 12.7288 3.09853 14.5788 6.33593C14.696 6.54092 14.6959 6.79258 14.5788 6.99756C14.0399 7.9403 13.4551 8.75835 12.8209 9.44454C12.571 9.71493 12.1492 9.73153 11.8788 9.48162C11.6084 9.2317 11.5918 8.80992 11.8418 8.53954C12.324 8.01775 12.7862 7.39473 13.2267 6.66664C11.5614 3.913 9.59146 2.66671 7.33333 2.66671L7.33097 2.6667Z" fill="#717680"/>
+                                    </svg>
+                                } @else{
+                                    <svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M7.33333 2C4.34666 2 1.93813 3.76467 0.0878456 7.00252C-0.029295 7.20751 -0.029281 7.45916 0.0878825 7.66413C1.93817 10.902 4.3467 12.6667 7.33333 12.6667C10.32 12.6667 12.7285 10.902 14.5788 7.66413C14.696 7.45914 14.6959 7.20749 14.5788 7.00252C12.7285 3.76467 10.32 2 7.33333 2ZM7.33333 11.3333C5.07521 11.3333 3.10523 10.087 1.43995 7.33333C3.10523 4.57969 5.07521 3.33333 7.33333 3.33333C9.59146 3.33333 11.5614 4.57969 13.2267 7.33333C11.5614 10.087 9.59146 11.3333 7.33333 11.3333ZM7.33333 5.33333C6.22876 5.33333 5.33333 6.22876 5.33333 7.33333C5.33333 8.4379 6.22876 9.33333 7.33333 9.33333C8.4379 9.33333 9.33333 8.4379 9.33333 7.33333C9.33333 6.22876 8.4379 5.33333 7.33333 5.33333Z" fill="#717680"/>
+                                    </svg>
+                                }
+                            }
+                        </button>
+                    </div>
+
+                    @if(resetForm.get('password')?.touched && (resetForm.get('password')?.hasError('minlength') || resetForm.get('password')?.hasError('pattern'))) {
+                        <p class="text-error text-xs mt-1">The password you enter does not meet the requirement, kindly check and try again</p>
+                    }
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="mb-5 relative">
+                    <label class="block text-grey-bold mb-2">Confirm Password</label>
+                    <div class="relative w-full">
+                        <input [type]="showPassword ? 'text' : 'password'" formControlName="confirm" placeholder="Confirm new password" class="w-full px-3.5 py-2.5 border rounded-lg focus:outline-none" [class.border-error]="resetForm.touched && resetForm.hasError('mismatch')"/>
+                        <button type="button" (click)="togglePassword()" class="absolute inset-y-0 right-3 flex items-center text-grey-medium" >
+                            @if (resetForm.hasError('mismatch') && resetForm.get('confirm')?.touched) {
+                                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7.33317 4.66669V7.33335M7.33317 10H7.33984M13.9998 7.33335C13.9998 11.0153 11.0151 14 7.33317 14C3.65127 14 0.666504 11.0153 0.666504 7.33335C0.666504 3.65146 3.65127 0.666687 7.33317 0.666687C11.0151 0.666687 13.9998 3.65146 13.9998 7.33335Z" stroke="#F04438" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+
+                            } @else {
+                                @if (showPassword) {
+                                    <svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0.861929 0.195262C1.12228 -0.0650874 1.54439 -0.0650874 1.80474 0.195262L11.3224 9.71289C11.3591 9.7424 11.3931 9.77618 11.4236 9.81409L13.8047 12.1953C14.0651 12.4556 14.0651 12.8777 13.8047 13.1381C13.5444 13.3984 13.1223 13.3984 12.8619 13.1381L10.8041 11.0802C9.73645 11.6912 8.57687 12 7.33333 12C4.34666 12 1.93813 10.2353 0.0878456 6.99748C-0.029295 6.79249 -0.029281 6.54084 0.0878825 6.33587C0.873152 4.96208 1.75798 3.85144 2.75142 3.02756L0.861929 1.13807C0.601579 0.877722 0.601579 0.455612 0.861929 0.195262ZM3.6991 3.97524C2.89711 4.61731 2.14147 5.50753 1.43995 6.66678C3.10523 9.42041 5.07521 10.6667 7.33333 10.6667C8.2169 10.6667 9.04258 10.4772 9.81874 10.0949L8.19594 8.47209C7.92853 8.60015 7.63341 8.6684 7.33127 8.66829C6.80076 8.66811 6.29206 8.45718 5.91707 8.08193C5.54208 7.70667 5.33152 7.19782 5.33171 6.66732C5.33181 6.36565 5.40006 6.07104 5.52791 5.80406L3.6991 3.97524ZM6.82373 7.09987C6.83531 7.1135 6.84748 7.12671 6.86021 7.13945C6.87306 7.15231 6.88638 7.16459 6.90013 7.17627L6.82373 7.09987ZM7.33097 2.6667C6.79924 2.66482 6.26992 2.73808 5.75869 2.88433C5.4047 2.98559 5.03564 2.78072 4.93438 2.42673C4.83311 2.07274 5.03799 1.70368 5.39198 1.60242C6.0236 1.42173 6.67757 1.33116 7.33451 1.33337C10.3206 1.33384 12.7288 3.09853 14.5788 6.33593C14.696 6.54092 14.6959 6.79258 14.5788 6.99756C14.0399 7.9403 13.4551 8.75835 12.8209 9.44454C12.571 9.71493 12.1492 9.73153 11.8788 9.48162C11.6084 9.2317 11.5918 8.80992 11.8418 8.53954C12.324 8.01775 12.7862 7.39473 13.2267 6.66664C11.5614 3.913 9.59146 2.66671 7.33333 2.66671L7.33097 2.6667Z" fill="#717680"/>
+                                    </svg>
+                                } @else{
+                                    <svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M7.33333 2C4.34666 2 1.93813 3.76467 0.0878456 7.00252C-0.029295 7.20751 -0.029281 7.45916 0.0878825 7.66413C1.93817 10.902 4.3467 12.6667 7.33333 12.6667C10.32 12.6667 12.7285 10.902 14.5788 7.66413C14.696 7.45914 14.6959 7.20749 14.5788 7.00252C12.7285 3.76467 10.32 2 7.33333 2ZM7.33333 11.3333C5.07521 11.3333 3.10523 10.087 1.43995 7.33333C3.10523 4.57969 5.07521 3.33333 7.33333 3.33333C9.59146 3.33333 11.5614 4.57969 13.2267 7.33333C11.5614 10.087 9.59146 11.3333 7.33333 11.3333ZM7.33333 5.33333C6.22876 5.33333 5.33333 6.22876 5.33333 7.33333C5.33333 8.4379 6.22876 9.33333 7.33333 9.33333C8.4379 9.33333 9.33333 8.4379 9.33333 7.33333C9.33333 6.22876 8.4379 5.33333 7.33333 5.33333Z" fill="#717680"/>
+                                    </svg>
+                                }
+                            }
+                        </button>
+                    </div>
+                    @if(resetForm.hasError('mismatch') && resetForm.get('confirm')?.touched){
+                        <p class="text-error text-xs mt-1">Passwords do not match</p>
+                    }
+                </div>
+                <!-- button -->
+                <button type="submit" class="w-full bg-primary text-white py-3 px-6 rounded-lg hover:bg-primary-dark transition duration-200 cursor-pointer disabled:bg-disabled" (click)="onSubmitReset()" [disabled]="resetForm.invalid">Reset password</button>
+            </form>
+        }
+    </div>
+</div>
+
+<!-- Success UI -->
+ @if(isSuccessful){
+    <div class="absolute w-93 top-5 right-5 bg-white rounded-lg p-3 border border-disabled flex items-center gap-3 shadow-sm">
+        <img src="/images/success-icon.png" alt="" class="w-6">
+        <div class="">
+            <p class="text-grey-bold text-xs font-medium">{{ isSuccessful === 'login' ? 'login' : 'Password Reset '}} Successful!</p>
+            <p class="text-grey-medium text-[12px] font-medium">Redirecting to {{isSuccessful === 'login' ? 'Homepage' : 'Login page'}}</p>
+        </div>
+        <svg class="ml-auto cursor-pointer"  width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M0.195262 0.195262C0.455612 -0.0650874 0.877722 -0.0650874 1.13807 0.195262L4.66667 3.72386L8.19526 0.195262C8.45561 -0.0650874 8.87772 -0.0650874 9.13807 0.195262C9.39842 0.455612 9.39842 0.877722 9.13807 1.13807L5.60948 4.66667L9.13807 8.19526C9.39842 8.45561 9.39842 8.87772 9.13807 9.13807C8.87772 9.39842 8.45561 9.39842 8.19526 9.13807L4.66667 5.60948L1.13807 9.13807C0.877722 9.39842 0.455612 9.39842 0.195262 9.13807C-0.0650874 8.87772 -0.0650874 8.45561 0.195262 8.19526L3.72386 4.66667L0.195262 1.13807C-0.0650874 0.877722 -0.0650874 0.455612 0.195262 0.195262Z" fill="#717680"/>
+        </svg> 
+    </div>
+ }

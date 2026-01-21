@@ -1,3 +1,32 @@
-/* You can add global styles to this file, and also import other style files */
-
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 @import "tailwindcss";
+
+@theme {
+    --color-primary: #0BA5EC;
+    --color-primary-dark: #0086C9;
+    --color-light-bg: #fafafa;
+    --color-active: #026AA2;
+
+    --color-border: #D5D7DA;
+    --color-disabled: #E9EAEB;
+
+    --color-grey-bold: #252B37;
+    --color-grey-medium: #414651;
+    --color-grey-light: #717680;
+
+    --color-error-light: #FDA29B;
+    --color-error: #F04438;
+
+    --color-success: #12B76A;
+
+    --color-sky-light: #F0F9FF;
+
+    --font-poppins: Poppins, sans-serif;
+
+    --font-dm-sans: "DM Sans", sans-serif;
+    --font-medium: 500 !important;
+
+}
+body {
+    font-family: var(--font-dm-sans);
+}
